@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Produits</title>
+    <script>
+        async function fetchProducts() {
+            const response = await fetch("/produits/");
+            const products = await response.json();
+            const container = document.getElementById("product-list");
+            container.innerHTML = "";
+
+            products.forEach(product => {
+                const item = document.createElement("div");
+                item.innerHTML = `
+                    <h3>${product.name}</h3>
+                    <p>${product.description}</p>
+                    <p>Prix: ${product.price}€</p>
+                    <button onclick="deleteProduct(${product.id})">Supprimer</button>
+                    <hr/>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        async function addProduct() {
+            const name = document.getElementById("name").value;
+            const description = document.getElementById("description").value;
+            const price = parseFloat(document.getElementById("price").value);
+            const stock = parseInt(document.getElementById("stock").value);
+            const imageUrl = document.getElementById("imageUrl").value;
+            const categoryId = parseInt(document.getElementById("categoryId").value);
+
+            await fetch("/produits/", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, description, price, stock, imageUrl, categoryId })
+            });
+
+            fetchProducts();
+        }
+
+        async function deleteProduct(id) {
+            await fetch(`/produits/${id}`, { method: "DELETE" });
+            fetchProducts();
+        }
+
+        window.onload = fetchProducts;
+    </script>
+</head>
+<body>
+    <h1>Liste des Produits</h1>
+    <div id="product-list"></div>
+
+    <h2>Ajouter un Produit</h2>
+    <form onsubmit="event.preventDefault(); addProduct();">
+        <input id="name" placeholder="Nom" required><br/>
+        <input id="description" placeholder="Description" required><br/>
+        <input id="price" type="number" placeholder="Prix" required><br/>
+        <input id="stock" type="number" placeholder="Stock" required><br/>
+        <input id="imageUrl" placeholder="Image URL"><br/>
+        <input id="categoryId" type="number" placeholder="ID Catégorie" required><br/>
+        <button type="submit">Ajouter</button>
+    </form>
+</body>
+</html>

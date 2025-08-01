@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon Panier</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <h1>Panier</h1>
+
+    <form id="orderForm">
+        <input type="hidden" name="user_id" value="{{ user_id }}">
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Produit</th>
+                    <th>Prix</th>
+                    <th>Quantité</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for produit in produits %}
+                <tr>
+                    <td>{{ produit.name }}</td>
+                    <td>{{ produit.price }} €</td>
+                    <td>
+                        <input type="number" name="quantite_{{ produit.id }}" min="0" max="{{ produit.stock }}" value="0">
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <button type="submit">Valider la commande</button>
+    </form>
+
+    <script>
+        const produits = JSON.parse('{{ produits|safe|escapejs }}');
+
+        document.getElementById("orderForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const formData = new FormData(event.target);
+            const userId = parseInt(formData.get("user_id"));
+            const items = [];
+
+            produits.forEach(produit => {
+                const qte = parseInt(formData.get(`quantite_${produit.id}`));
+                if (qte > 0) {
+                    items.push({
+                        product_id: produit.id,
+                        quantity: qte
+                    });
+                }
+            });
+
+            if (items.length === 0) {
+                alert("Aucun produit sélectionné.");
+                return;
+            }
+
+            const response = await fetch("/panier/orders", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    user_id: userId,
+                    items: items
+                })
+            });
+
+            if (response.ok) {
+                const result = await response.json();
+                alert("Commande validée ! ID : " + result.id);
+                window.location.reload();
+            } else {
+                const error = await response.json();
+                alert("Erreur : " + error.detail);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+/* Styles pour la page suppression produits */
+#delete-products-page {
+    font-family: Arial, sans-serif;
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+  }
+  
+  #delete-products-page h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 1.5rem;
+  }
+  
+  #delete-products-page ul {
+    list-style-type: none;
+    padding: 0;
+    margin-bottom: 1.5rem;
+  }
+  
+  #delete-products-page li {
+    padding: 0.5rem;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+  }
+  
+  #delete-products-page li:last-child {
+    border-bottom: none;
+  }
+  
+  #delete-products-page input[type="checkbox"] {
+    margin-right: 1rem;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+  }
+  
+  #delete-products-page label {
+    cursor: pointer;
+    flex-grow: 1;
+    color: #555;
+  }
+  
+  #delete-products-page button {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #d9534f;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  #delete-products-page button:hover {
+    background-color: #c9302c;
+  }
+  
+  #delete-products-page a {
+    display: block;
+    text-align: center;
+    margin-top: 1rem;
+    text-decoration: none;
+    color: #337ab7;
+  }
+  
+  #delete-products-page a:hover {
+    text-decoration: underline;
+  }

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier un produit</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Modifier un produit</h1>
+
+    <form action="/admin/update-product" method="post">
+        <!-- Champ caché pour l'ID du produit -->
+        <input type="hidden" name="id" value="{{ product.id }}">
+
+        <label>Nom du produit :</label>
+        <input type="text" name="name" value="{{ product.name }}" required><br>
+
+        <label>Description :</label>
+        <textarea name="description" required>{{ product.description }}</textarea><br>
+
+        <label>Prix (€) :</label>
+        <input type="number" step="0.01" name="price" value="{{ product.price }}" required><br>
+
+        <label>Stock :</label>
+        <input type="number" name="stock" value="{{ product.stock }}" required><br>
+
+        <label>URL de l'image :</label>
+        <input type="text" name="imageUrl" value="{{ product.imageUrl }}" required><br>
+
+        <label>Catégorie :</label>
+        <select name="categoryId" required>
+            {% for cat in categories %}
+                <option value="{{ cat.id }}" {% if cat.id == product.categoryId %}selected{% endif %}>
+                    {{ cat.name }}
+                </option>
+            {% endfor %}
+        </select><br><br>
+
+        <button type="submit">Enregistrer les modifications</button>
+    </form>
+
+    <a href="/admin">⬅ Retour au tableau de bord</a>
+</body>
+</html>

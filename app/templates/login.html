@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Connexion</title>
+  <link rel="stylesheet" href="/static/auth.css">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Connexion</h2>
+    <form action="/auth/login" method="post">
+      <label for="username">Email :</label>
+      <input type="text" id="username" name="username" required>
+      
+      <label for="password">Mot de passe :</label>
+      <input type="password" id="password" name="password" required>
+      
+      <button type="submit">Se connecter</button>
+    </form>
+    <p>Pas encore de compte ? <a href="/auth/register">Inscrivez-vous</a></p>
+    <p id="loginMessage" class="message"></p>
+  </div>
+
+</body>
+</html>

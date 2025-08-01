@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Boutique Sport</title>
+    <link rel="stylesheet" href="/static/admin.css"> <!-- Assure-toi que ce fichier existe -->
+</head>
+<header id="main-header">
+    <nav id="main-nav">
+      <ul id="nav-list">
+        <li><a href="/admin">Ajouter</a></li>
+        <li><a href="/admin/delete-product">Supprimer</a></li>
+        <li><a href="/admin/update-product">Mettre à jour</a></li>
+        <li><a href="/admin">Admin</a></li>
+      </ul>
+    </nav>
+  </header>  
+<body>
+    <h1>Dashboard Administrateur</h1>
+
+    <!-- Filtres -->
+    <form method="get" action="/admin">
+        <label for="category_id">Catégorie:</label>
+        <select name="category_id" id="category_id">
+            <option value="">Toutes</option>
+            {% for cat in categories %}
+                <option value="{{ cat.id }}" {% if selected_category == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="price_min">Prix min:</label>
+        <input type="number" name="price_min" id="price_min" step="0.01" value="{{ price_min or '' }}">
+
+        <label for="price_max">Prix max:</label>
+        <input type="number" name="price_max" id="price_max" step="0.01" value="{{ price_max or '' }}">
+
+        <button type="submit">Filtrer</button>
+    </form>
+
+    <hr>
+
+    <!-- Liste des produits -->
+    <h2>Produits</h2>
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Description</th>
+                <th>Prix</th>
+                <th>Stock</th>
+                <th>Catégorie</th>
+                <th>Image</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.description }}</td>
+                <td>{{ product.price }}€</td>
+                <td>{{ product.stock }}</td>
+                <td>{{ product.category.name if product.category else 'Aucune' }}</td>
+                <td><img src="{{ product.imageUrl }}" alt="image" width="80"></td>
+                <td>
+                    <form method="post" action="/admin/update-product">
+                        <input type="hidden" name="id" value="{{ product.id }}">
+                        <input type="text" name="name" value="{{ product.name }}">
+                        <input type="text" name="description" value="{{ product.description }}">
+                        <input type="number" step="0.01" name="price" value="{{ product.price }}">
+                        <input type="number" name="stock" value="{{ product.stock }}">
+                        <input type="text" name="imageUrl" value="{{ product.imageUrl }}">
+                        <select name="categoryId">
+                            {% for cat in categories %}
+                                <option value="{{ cat.id }}" {% if product.category and product.category.id == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit">Modifier</button>
+                    </form>
+                    <form method="get" action="/admin/delete-product/{{ product.id }}" onsubmit="return confirm('Supprimer ce produit ?');">
+                        <button type="submit">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <div class="pagination">
+        {% if current_page > 1 %}
+            <a href="?page={{ current_page - 1 }}&limit=5{% if selected_category %}&category_id={{ selected_category }}{% endif %}{% if price_min %}&price_min={{ price_min }}{% endif %}{% if price_max %}&price_max={{ price_max }}{% endif %}">Précédent</a>
+        {% endif %}
+        Page {{ current_page }} sur {{ total_pages }}
+        {% if current_page < total_pages %}
+            <a href="?page={{ current_page + 1 }}&limit=5{% if selected_category %}&category_id={{ selected_category }}{% endif %}{% if price_min %}&price_min={{ price_min }}{% endif %}{% if price_max %}&price_max={{ price_max }}{% endif %}">Suivant</a>
+        {% endif %}
+    </div>
+
+    <hr>
+
+    <!-- Formulaire d'ajout -->
+    <h2>Ajouter un produit</h2>
+    <form method="post" action="/admin/add-product">
+        <input type="text" name="name" placeholder="Nom" required>
+        <input type="text" name="description" placeholder="Description" required>
+        <input type="number" name="price" step="0.01" placeholder="Prix" required>
+        <input type="number" name="stock" placeholder="Stock" required>
+        <input type="file" name="image" accept="image/*" required>
+        <select name="categoryId" required>
+            {% for cat in categories %}
+                <option value="{{ cat.id }}">{{ cat.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Ajouter</button>
+    </form>
+    <a href="/admin">Retour au tableau de bord</a>
+</body>
+</html>

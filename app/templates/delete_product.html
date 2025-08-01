@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="/static/delete-product.css"> <!-- Assure-toi que ce fichier existe -->
+    <title>Supprimer des produits</title>
+</head>
+<body>
+    <h1>Choisissez les produits à supprimer</h1>
+    <form action="/admin/delete-products" method="post" onsubmit="return confirm('Voulez-vous vraiment supprimer les produits sélectionnés ?')">
+        <ul>
+            {% for product in products %}
+            <li>
+                <input type="checkbox" name="product_ids" value="{{ product.id }}" id="prod_{{ product.id }}">
+                <label for="prod_{{ product.id }}">{{ product.name }}</label>
+            </li>
+            {% endfor %}
+        </ul>
+        <button type="submit">Supprimer les produits sélectionnés</button>
+    </form>
+    <a href="/admin">Retour au tableau de bord</a>
+</body>
+</html>
