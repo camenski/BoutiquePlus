@@ -2,8 +2,10 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import List, Optional
 from prisma.models import Product
+from datetime import datetime
 
-router_product = APIRouter(prefix="/produits", tags=["produits"])
+
+router_product = APIRouter()
 
 
 class ProductCreate(BaseModel):
@@ -30,7 +32,7 @@ class ProductOut(BaseModel):
     stock: int
     imageUrl: Optional[str]
     categoryId: int
-    createdAt: str
+    createdAt: datetime
 
 
 @router_product.post("/produits", response_model=ProductOut)

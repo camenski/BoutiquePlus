@@ -101,3 +101,49 @@ td {
     color: #1abc9c;
     text-decoration: underline;
   }
+
+  /* Section des produits */
+#liste-produits {
+    margin-top: 40px;
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+#liste-produits h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Carte produit */
+#liste-produits .product {
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    max-width: 300px;
+    display: inline-block;
+    vertical-align: top;
+    margin-right: 15px;
+    text-align: center;
+}
+
+#liste-produits .product h3 {
+    margin-top: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+#liste-produits .product img {
+    width: 100%;
+    max-width: 150px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+#liste-produits .product p {
+    margin: 5px 0;
+    color: #666;
+}

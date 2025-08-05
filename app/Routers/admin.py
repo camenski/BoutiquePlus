@@ -5,6 +5,9 @@ from prisma.models import Product, Category
 from prisma import Prisma
 from typing import List
 from typing import Optional
+from fastapi import UploadFile, File
+import shutil
+import os
 from starlette.status import HTTP_303_SEE_OTHER
 from fastapi import Cookie, HTTPException
 
@@ -73,20 +76,29 @@ async def add_product(
     description: str = Form(...),
     price: float = Form(...),
     stock: int = Form(...),
-    imageUrl: str = Form(...),
+    image: UploadFile = File(...),
     categoryId: int = Form(...)
 ):
+    # Sauvegarder l'image dans /static/images
+    image_path = f"app/static/images/{image.filename}"
+    with open(image_path, "wb") as buffer:
+        shutil.copyfileobj(image.file, buffer)
+
+    # Stocker le chemin relatif
+    image_url = f"/static/images/{image.filename}"
+
     await db.connect()
     await db.product.create(data={
         "name": name,
         "description": description,
         "price": price,
         "stock": stock,
-        "imageUrl": imageUrl,
+        "imageUrl": image_url,
         "categoryId": categoryId,
     })
     await db.disconnect()
     return RedirectResponse(url="/admin", status_code=HTTP_303_SEE_OTHER)
+
 
 @router.get("/admin/update-product/{product_id}")
 async def edit_product(request: Request, product_id: int):

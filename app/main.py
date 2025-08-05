@@ -46,3 +46,4 @@ def apropos(request: Request):
 @app.get("/contact", response_class=HTMLResponse)
 def contact(request: Request):
     return templates.TemplateResponse("contact.html", {"request": request})
+ 

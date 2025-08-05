@@ -1,35 +1,146 @@
-/* style.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-body {
-    margin: 0;
-    padding: 0;
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #d1dee7, #0000005a);
-    color: white;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  
-  .container {
-    text-align: center;
-    max-width: 500px;
-    background-color: rgba(0, 0, 0, 0.3);
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
-  }
-  
-  h1 {
-    margin-bottom: 1rem;
-    font-size: 2.5rem;
-  }
-  
-  p {
-    margin-bottom: 2rem;
-    font-size: 1.2rem;
-  }
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+}
+
+.logo img {
+  width: 155px;
+}
+
+nav {
+  flex: 1;
+  text-align: right;
+}
+
+nav ul {
+  display: inline-block;
+  list-style-type: none;
+}
+
+nav ul li {
+  display: inline-block;
+  margin: 20px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #555;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding-left: 25px;
+  padding-right: 25px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.col-2 {
+  flex-basis: 50%;
+  min-width: 300px;
+}
+
+.col-2 img {
+  width: 100%;
+  padding: 30px 0;
+}
+
+.col-2 h1 {
+  font-size: 50px;
+  line-height: 60px;
+  margin: 25px 0;
+}
+
+.col-2 a {
+  display: inline-block;
+  text-decoration: none;
+  padding: 10px 30px;
+  background: #8c93b9;
+  color: #fff;
+  border-radius: 30px;
+  margin-top: 25px;
+  transition: background 0.5s;
+}
+
+.col-2 a:hover {
+  background: #9ea3c4;
+}
+
+p {
+  color: #555;
+}
+
+.header-section {
+  margin-top: -20px;
+  background: radial-gradient(#fff, #eaf2fb);
+}
+
+
+/* style de section categories */
+
+.categories {
+  margin: 70px 0;
+}
+
+.col-3 {
+  flex-basis: 30%;
+  min-width: 250px;
+  margin: auto;
+}
+
+.col-3 img {
+  width: 100%;
+}
+
+.container h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  color: #444;
+  margin: 50px 0;
+}
+
+
+/* section meilleurs produits */
+
+.col-4 {
+  flex-basis: 25%;
+  min-width: 200px;
+  padding: 15px;
+  transition: transform 0.4s;
+}
+
+.col-4 img {
+  width: 100%;
+}
+
+.col-4:hover{
+  transform: translateY(-10px);
+}
+.rating #a{
+  color: #9ea3c4;
+}
+.rating #b{
+  color: #9ea3c4;
+}
+.rating #c{
+  color: #9ea3c4;
+}
+.rating {
+  color: #f6b020;
+}
   
   .button-group {
     display: flex;
@@ -38,23 +149,23 @@ body {
   }
   
   .btn {
-    padding: 0.8rem 1.5rem;
+    padding: 0.5rem 1.3rem;
     text-decoration: none;
-    background-color: #2ecc71;
+    background-color: #51e390ef;
     color: white;
-    border-radius: 6px;
+    border-radius: 4px;
     transition: background-color 0.3s ease;
   }
   
   .btn:hover {
-    background-color: #27ae60;
+    background-color: #0f9547b1;
   }
   
   .btn-secondary {
-    background-color: #e67e22;
+    background-color: #135fbd;
   }
   
   .btn-secondary:hover {
-    background-color: #d35400;
+    background-color: #090cba;
   }
   

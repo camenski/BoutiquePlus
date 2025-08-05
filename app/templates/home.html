@@ -1,19 +1,184 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bienvenue - BoutiquePlus</title>
-  <link rel="stylesheet" href="/static/home.css" />
-</head>
-<body>
-  <div class="container">
-    <h1>Bienvenue sur BoutiquePlus</h1>
-    <p>Gérez vos produits facilement, rapidement, et efficacement.</p>
-    <div class="button-group">
-      <a href="/auth/register" class="btn">S'inscrire</a>
-      <a href="/auth/login" class="btn btn-secondary">Se connecter</a>
-    </div>
-  </div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bienvenue - BoutiquePlus</title>
+    <link rel="stylesheet" href="/static/home.css" />
+  </head>
+  <body>
+    <section class="header-section">
+      <div class="container">
+        <header class="navbar">
+          <div class="logo">
+            <img src="/static/images/logo.png" alt="B+ logo" />
+          </div>
+          <nav>
+            <ul>
+              <li>
+                <a href="/Accueil">Acceuil</a>
+              </li>
+              <li>
+                <a href="/produits">Produits</a>
+              </li>
+              <li>
+                <a href="/apropos">Apropos</a>
+              </li>
+              <li>
+                <a href="/contact">Contact</a>
+              </li>
+            </ul>
+          </nav>
+          <div class="button-group">
+            <a href="/auth/register" class="btn">S'inscrire</a>
+            <a href="/auth/login" class="btn btn-secondary">Se connecter</a>
+          </div>
+        </header>
+        <div class="row">
+          <div class="col-2">
+            <h1>Donnez à votre entrainement un nouveau style</h1>
+            <p>
+              Le succès ne dépend pas de la grandeur, mais de la constance.
+              Chaque petite action vous rapproche de vos grandes ambitions.
+              Lancez, vendez, grandissez.
+            </p>
+            <a href="">Explorez Maintenant &#8594;</a>
+          </div>
+          <div class="col-2">
+            <img src="/static/images/footballeur.png" alt="landing image" />
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--section des categories-->
+    <section class="categories">
+      <div class="container">
+        <h2>Catégories Vedettes</h2>
+        <div class="row">
+          <div class="col-3">
+            <img src="/static/images/image1.webp" alt="" />
+            <img src="/static/images/image2.webp" alt="" />
+            <img src="/static/images/image3.webp" alt="" />
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- meilleurs produits -->
+    <section class="featured-products">
+      <div class="container">
+        <h2>Meilleurs Produits</h2>
+        <div class="row">
+          <div class="col-4">
+            <img src="/static/images/images1.jpg" alt="p1" />
+            <h3>
+              Ensemble Tenue De Sport Maillot De Basket-T-Shirt + Short-Violet
+            </h3>
+            <div class="rating">
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true" id="a"></i>
+              <i class="fa fa-star" aria-hidden="true" id="b"></i>
+            </div>
+            <p>8,000 FCFA</p>
+          </div>
+          <div class="col-4">
+            <img src="/static/images/images2.jpg" alt="p2" />
+            <h3>Gants De Gardien Football Professionnel De Haute Qualité</h3>
+            <div class="rating">
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+            </div>
+            <p>15,000 FCFA</p>
+          </div>
+          <div class="col-4">
+            <img src="/static/images/images3.jpg" alt="p3" />
+            <h3>Ballon Basketball - Orange</h3>
+            <div class="rating">
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true" id="c"></i>
+            </div>
+            <p>13,000 FCFA</p>
+          </div>
+          <div class="col-4">
+            <img src="/static/images/images4.jpg" alt="p4" />
+            <h3>Équipement D'entraînement Portable à Domicile</h3>
+            <div class="rating">
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+            </div>
+            <p>50,000 FCFA</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Nos derners produits -->
+    <section class="featured-products">
+      <div class="container">
+        <h2>Nos derniers Produits</h2>
+        <div class="row">
+          <div class="col-4">
+            <img src="/static/images/tof1.webp" alt="p1" />
+            <h3>FC Barcelone Maillot Domicile 2025/26</h3>
+            <div class="rating">
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+            </div>
+            <p>98,000 FCFA</p>
+          </div>
+          <div class="col-4">
+            <img src="/static/images/tof2.webp" alt="p2" />
+            <h3>Inter Miami Maillot Domicile 2025 MESSI 10 Authentic</h3>
+            <div class="rating">
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+            </div>
+            <p>99,000 FCFA</p>
+          </div>
+          <div class="col-4">
+            <img src="/static/images/tof3.webp" alt="p3" />
+            <h3>
+              Côte D'Ivoire Maillot Extérieur Africa Cup of Nations 2023
+              Authentic
+            </h3>
+            <div class="rating">
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+            </div>
+            <p>92,000 FCFA</p>
+          </div>
+          <div class="col-4">
+            <img src="/static/images/tof4.webp" alt="p4" />
+            <h3>Nigeria Maillot Domicile 2024/25 Vapor</h3>
+            <div class="rating">
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+              <i class="fa fa-star" aria-hidden="true"></i>
+            </div>
+            <p>98,000 fcfa</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
 </html>

@@ -99,21 +99,37 @@
 
     <hr>
 
-    <!-- Formulaire d'ajout -->
-    <h2>Ajouter un produit</h2>
-    <form method="post" action="/admin/add-product">
-        <input type="text" name="name" placeholder="Nom" required>
-        <input type="text" name="description" placeholder="Description" required>
-        <input type="number" name="price" step="0.01" placeholder="Prix" required>
-        <input type="number" name="stock" placeholder="Stock" required>
-        <input type="file" name="image" accept="image/*" required>
-        <select name="categoryId" required>
-            {% for cat in categories %}
-                <option value="{{ cat.id }}">{{ cat.name }}</option>
-            {% endfor %}
-        </select>
-        <button type="submit">Ajouter</button>
-    </form>
+    <!-- Formulaire d'ajout de produit -->
+    <section id="ajout-produit">
+        <h2>Ajouter un produit</h2>
+        <form action="/admin/add-product" method="post" enctype="multipart/form-data">
+            <input type="text" name="name" placeholder="Nom du produit" required><br>
+            <input type="text" name="description" placeholder="Description" required><br>
+            <input type="number" step="0.01" name="price" placeholder="Prix" required><br>
+            <input type="number" name="stock" placeholder="Stock" required><br>
+            <input type="file" name="image" accept="image/*" required><br>
+            <select name="categoryId" required>
+                {% for category in categories %}
+                    <option value="{{ category.id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select><br>
+            <button type="submit">Ajouter</button>
+        </form>
+    </section>
+
+    <!-- Liste des produits -->
+    <section id="liste-produits">
+        <h2>Produits</h2>
+        {% for product in products %}
+            <div class="product">
+                <h3>{{ product.name }}</h3>
+                <img src="{{ product.imageUrl }}" alt="{{ product.name }}" width="150">
+                <p>{{ product.description }}</p>
+                <p>Prix : {{ product.price }} €</p>
+                <p>Stock : {{ product.stock }}</p>
+            </div>
+        {% endfor %}
+    </section>
     <a href="/admin">Retour au tableau de bord</a>
 </body>
 </html>

@@ -50,17 +50,16 @@
 </head>
 <body>
     <h1>Liste des Produits</h1>
-    <div id="product-list"></div>
-
-    <h2>Ajouter un Produit</h2>
-    <form onsubmit="event.preventDefault(); addProduct();">
-        <input id="name" placeholder="Nom" required><br/>
-        <input id="description" placeholder="Description" required><br/>
-        <input id="price" type="number" placeholder="Prix" required><br/>
-        <input id="stock" type="number" placeholder="Stock" required><br/>
-        <input id="imageUrl" placeholder="Image URL"><br/>
-        <input id="categoryId" type="number" placeholder="ID Catégorie" required><br/>
-        <button type="submit">Ajouter</button>
-    </form>
+    <div id="product-list">
+        {% for product in products %}
+          <div class="product">
+              <h3>{{ product.name }}</h3>
+              <img src="{{ product.imageUrl }}" alt="{{ product.name }}" width="200">
+              <p>{{ product.description }}</p>
+              <p>Prix : {{ product.price }} €</p>
+              <p>Stock : {{ product.stock }}</p>
+          </div>
+        {% endfor %}
+      </div>
 </body>
 </html>
